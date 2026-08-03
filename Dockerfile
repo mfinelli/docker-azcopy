@@ -15,13 +15,13 @@ RUN \
 FROM source AS builder
 
 RUN \
-  go build -o azcopy -mod=readonly -ldflags="-s -w" && \
-  ./azcopy --version
+  go build -o azcopy.out -mod=readonly -ldflags="-s -w" && \
+  ./azcopy.out --version
 
 FROM alpine
 LABEL org.opencontainers.image.source=https://github.com/mfinelli/docker-azcopy
 COPY entrypoint.sh /entrypoint.sh
 COPY --from=source /azcopy/ /usr/src/azcopy
-COPY --from=builder /azcopy/azcopy /usr/local/bin
+COPY --from=builder /azcopy/azcopy.out /usr/local/bin/azcopy
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["azcopy"]
