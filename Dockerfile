@@ -19,7 +19,7 @@ RUN \
   ./azcopy --version
 
 FROM alpine
-LABEL org.opencontainers.image.source https://github.com/mfinelli/docker-azcopy
+LABEL org.opencontainers.image.source=https://github.com/mfinelli/docker-azcopy
 COPY entrypoint.sh /entrypoint.sh
 COPY --from=source /azcopy/ /usr/src/azcopy
 COPY --from=builder /azcopy/azcopy /usr/local/bin
